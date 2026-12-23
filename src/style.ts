@@ -97,8 +97,10 @@ export const CSS = `
 .phg-card[data-tier=legendary] { box-shadow: 0 0 0 1px rgb(0 0 0 / .2), 0 0 34px color-mix(in srgb, var(--phg-tier) 45%, transparent); }
 /* Foil: a Legendary's edge is a turning band of golds. */
 @property --phg-angle { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
-.phg-card[data-tier=legendary], .phg-tile[data-tier=legendary], .phg-tl-item[data-tier=legendary], .phg-mini[data-tier=legendary] { border-color: transparent; background: linear-gradient(var(--bg-850), var(--bg-850)) padding-box, conic-gradient(from var(--phg-angle), #fbbf24, #fff7d6, #f59e0b, #fde68a, #b45309, #fbbf24) border-box; animation: phg-foil 4s linear infinite; }
-.phg-tile[data-tier=legendary], .phg-tl-item[data-tier=legendary] { animation-duration: 7s; }
+.phg-card[data-tier=legendary], .phg-tile[data-tier=legendary], .phg-tl-item[data-tier=legendary], .phg-mini[data-tier=legendary] { border-color: transparent; background: linear-gradient(var(--bg-850), var(--bg-850)) padding-box, conic-gradient(from var(--phg-angle), #fbbf24, #fff7d6, #f59e0b, #fde68a, #b45309, #fbbf24) border-box; }
+/* The foil turns on the one card in front; a tile or a past pull has it still, and turning under the pointer or the focus (a page of them turning repainted every frame). */
+.phg-card[data-tier=legendary], .phg-mini[data-tier=legendary] { animation: phg-foil 4s linear infinite; }
+.phg-tile[data-tier=legendary]:is(:hover, :focus-visible), .phg-tl-item[data-tier=legendary]:is(:hover, :focus-visible) { animation: phg-foil 7s linear infinite; }
 @keyframes phg-foil { to { --phg-angle: 360deg; } }
 .phg-card[data-tier=epic] { animation: phg-epic 2.6s ease-in-out infinite; }
 @keyframes phg-epic { 50% { box-shadow: 0 0 0 1px rgb(0 0 0 / .2), 0 10px 34px color-mix(in srgb, var(--phg-tier) 45%, transparent); } }

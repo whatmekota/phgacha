@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.4.1
+
+- **Readable in the light theme**: the pity line when a Legendary is due and the Legendary streak were gold on white; they take the theme's warning colour now.
+- **The panel scrolls** when a ×10, what's up next and the last pulls make it taller than the drawer; the bottom used to be cut off.
+- A disabled Pull or ×10 button no longer lights up under the pointer or sinks when pressed.
+- **A big collection is lighter to keep open**: a Legendary's foil turns on the card you just pulled, and on a tile or a past pull only under the pointer or the keyboard focus; the rest hold still, where every one of them used to repaint on every frame.
+
 ## 0.4.0
 
 For playhound 2.2.8 and newer (plugin API 7). In the plugin store, under For fun.
