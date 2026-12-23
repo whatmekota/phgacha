@@ -11,15 +11,15 @@ export const CSS = `
 .phg-muted { color: var(--text-muted); }
 .phg-faint { color: var(--text-faint); font-size: 11.5px; }
 .phg-btn { height: 30px; padding: 0 12px; border-radius: var(--radius-sm, 6px); border: 1px solid var(--border-strong); background: var(--bg-800); color: var(--text); font-weight: 500; cursor: pointer; white-space: nowrap; transition: background var(--dur-fast, 120ms), border-color var(--dur-fast, 120ms); }
-.phg-btn:hover { background: var(--bg-700); }
+.phg-btn:hover:where(:enabled) { background: var(--bg-700); }
 .phg-btn:focus-visible, .phg-pull:focus-visible, .phg-tile:focus-visible, .phg-link:focus-visible { outline: none; box-shadow: 0 0 0 3px var(--accent-soft); border-color: var(--accent); }
 .phg-btn:disabled { opacity: .5; cursor: default; }
 .phg-link { background: none; border: 0; padding: 0; color: var(--accent-light, var(--accent)); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; border-radius: 3px; }
 
 /* ─── The pull button ─── */
 .phg-pull { position: relative; height: 44px; min-width: 150px; padding: 0 26px; border-radius: 99px; border: 0; background: var(--accent); color: var(--accent-contrast); font-size: 15px; font-weight: 750; letter-spacing: .04em; text-transform: uppercase; cursor: pointer; box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 8px 20px color-mix(in srgb, var(--accent) 30%, transparent); transition: transform 90ms ease, box-shadow 90ms ease, background var(--dur-fast, 120ms); }
-.phg-pull:hover { background: var(--accent-strong, var(--accent)); }
-.phg-pull:active { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 4px 12px color-mix(in srgb, var(--accent) 25%, transparent); }
+.phg-pull:hover:where(:enabled) { background: var(--accent-strong, var(--accent)); }
+.phg-pull:active:where(:enabled) { transform: translateY(3px); box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 4px 12px color-mix(in srgb, var(--accent) 25%, transparent); }
 .phg-pull:disabled { cursor: default; opacity: .7; }
 .phg-pull[data-due] { box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000), 0 0 0 3px color-mix(in srgb, #fbbf24 70%, transparent), 0 0 26px #fbbf2499; }
 .phg-kbd { display: inline-block; padding: 0 5px; border-radius: 4px; border: 1px solid var(--border-strong); background: var(--bg-850); font-size: 10.5px; font-family: var(--font-mono, ui-monospace, monospace); color: var(--text-muted); }
@@ -87,7 +87,7 @@ export const CSS = `
 .phg-pity-line b { color: var(--text); font-weight: 650; font-variant-numeric: tabular-nums; }
 .phg-pity-bar { height: 5px; border-radius: 99px; background: var(--bg-700); overflow: hidden; }
 .phg-pity-bar span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, #c084fc, #fbbf24); transition: width .4s ease; }
-.phg-pity[data-due] .phg-pity-line b { color: #fbbf24; }
+.phg-pity[data-due] .phg-pity-line b { color: var(--warn, #fbbf24); }
 .phg-odds { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px 10px; font-size: 11px; color: var(--text-faint); }
 .phg-odds span::before { content: ''; display: inline-block; width: 7px; height: 7px; margin-right: 4px; border-radius: 50%; background: var(--phg-tier); vertical-align: 0; }
 
@@ -176,7 +176,9 @@ export const CSS = `
 
 /* ─── The big moment (fx.ts) ─── */
 .phg-host { position: relative; height: 100%; min-height: 0; }
-.phg-panel-host { height: auto; }
+/* In the drawer: as tall as what's in it, and no taller than the drawer, where the panel scrolls instead. */
+.phg-panel-host { height: auto; flex: 0 1 auto; display: flex; flex-direction: column; }
+.phg-panel-host > .phg-panel { flex: 0 1 auto; min-height: 0; overflow: hidden auto; overscroll-behavior: contain; }
 .phg-shake { animation: phg-quake .55s cubic-bezier(.36, .07, .19, .97); }
 @keyframes phg-quake { 10%, 90% { transform: translate(-1px, 0); } 20%, 80% { transform: translate(3px, -1px); } 30%, 50%, 70% { transform: translate(-6px, 2px); } 40%, 60% { transform: translate(6px, -2px); } }
 .phg-fx { position: absolute; inset: 0; z-index: 20; overflow: hidden; display: grid; place-items: center; cursor: pointer; user-select: none; }
@@ -217,7 +219,7 @@ export const CSS = `
 .phg-fx.phg-fx-out { opacity: 0; transition: opacity .45s ease; pointer-events: none; }
 
 .phg-streak { font-size: 11.5px; color: var(--text-muted); text-align: center; }
-.phg-streak b { color: #fbbf24; font-weight: 650; font-variant-numeric: tabular-nums; }
+.phg-streak b { color: var(--warn, #fbbf24); font-weight: 650; font-variant-numeric: tabular-nums; }
 
 /* ─── The panel ─── */
 .phg-panel { display: flex; flex-direction: column; gap: 10px; padding: 10px 12px 12px; }
@@ -246,8 +248,8 @@ export const CSS = `
 /* ─── Pull ×10 ─── */
 .phg-pulls { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 10px; }
 .phg-pull-ten { min-width: 0; padding: 0 20px; background: var(--bg-800); color: var(--text); box-shadow: 0 4px 0 color-mix(in srgb, var(--accent) 55%, #000), inset 0 0 0 2px var(--accent); }
-.phg-pull-ten:hover { background: var(--bg-700); }
-.phg-pull-ten:active { box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000), inset 0 0 0 2px var(--accent); }
+.phg-pull-ten:hover:where(:enabled) { background: var(--bg-700); }
+.phg-pull-ten:active:where(:enabled) { box-shadow: 0 1px 0 color-mix(in srgb, var(--accent) 55%, #000), inset 0 0 0 2px var(--accent); }
 .phg-panel .phg-pulls { flex-wrap: nowrap; gap: 6px; }
 .phg-panel .phg-pulls .phg-pull { flex: 1; }
 .phg-panel .phg-pulls .phg-pull-ten { flex: none; padding: 0 12px; }
